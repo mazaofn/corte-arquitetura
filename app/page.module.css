@@ -1,0 +1,158 @@
+/* LAB — hero isolado. Direção: prancha habitada.
+   Título monumental + linha de corte + massa fotográfica. */
+
+.hero {
+  padding-top: var(--space-l);
+  padding-bottom: var(--space-2xl);
+}
+
+.heroTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.7rem;
+}
+
+.heroTitleWrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-l);
+}
+
+.heroTitle {
+  font-size: var(--text-hero);
+  text-transform: uppercase;
+  max-width: none;
+  overflow-wrap: normal;
+}
+
+.heroSub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-xl);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-s);
+}
+
+.heroSub p {
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.heroCta {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--on-dark);
+  background: var(--ink);
+  padding: 0.85rem 1.25rem;
+}
+
+.heroCta:hover {
+  background: var(--accent);
+}
+
+/* Linha de corte: atravessa a viewport entre texto e imagem. */
+.cutLine {
+  position: relative;
+  border-top: 1px solid var(--line-strong);
+  margin-bottom: var(--space-m);
+}
+
+.cutLabel {
+  position: absolute;
+  top: -0.7rem;
+  left: var(--gutter);
+  background: var(--accent);
+  color: var(--on-dark);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.2em;
+  padding: 0.15rem 0.6rem;
+}
+
+.heroMediaWrap {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.heroFigure {
+  margin: 0;
+  background: var(--surface);
+}
+
+.heroFigure img {
+  width: 100%;
+  height: clamp(22rem, 62vh, 42rem);
+  object-fit: cover;
+}
+
+.heroCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-m);
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.scale i {
+  width: 1.4rem;
+  height: 0.55rem;
+  border: 1px solid var(--ink-3);
+  border-left: 0;
+}
+
+.scale i:first-of-type {
+  border-left: 1px solid var(--ink-3);
+}
+
+.scale i:nth-of-type(odd) {
+  background: var(--ink-3);
+}
+
+.scale b {
+  font-weight: 500;
+  margin-left: 0.7rem;
+}
+
+.coords {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+  .heroFigure img {
+    height: 52vh;
+  }
+}

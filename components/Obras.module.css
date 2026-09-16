@@ -1,0 +1,275 @@
+/* OBRAS — percurso: impacto → variação → respiro.
+   Continua o sistema do hero (prancha, linhas, mono técnico).
+   Sem cards, sem radius, sem sombra. */
+
+.obras {
+  padding-top: var(--section-space);
+}
+
+/* ——— Introdução ——— */
+
+.intro {
+  display: grid;
+  gap: var(--space-l);
+  padding-bottom: var(--space-2xl);
+}
+
+.introTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.7rem;
+}
+
+.introTitle {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.55rem + 4vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  text-transform: none;
+  max-width: 22ch;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* ——— Linha de corte entre obras ——— */
+
+.cutLine {
+  position: relative;
+  border-top: 1px solid var(--line-strong);
+  margin-block: var(--space-2xl);
+}
+
+.cutLabel {
+  position: absolute;
+  top: -0.7rem;
+  left: var(--gutter);
+  background: var(--accent);
+  color: var(--on-dark);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.2em;
+  padding: 0.15rem 0.6rem;
+}
+
+/* ——— Base ——— */
+
+.figure {
+  margin: 0;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.figure img {
+  width: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .figure:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.concept {
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.specs {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-xl);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-s);
+}
+
+.specs > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.specs dt,
+.specsCol dt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.specs dd,
+.specsCol dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-small);
+}
+
+.specsCol {
+  margin: 0;
+  display: grid;
+  gap: var(--space-xs);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-s);
+}
+
+.specsCol > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  padding-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ——— OBRA 01 — impacto ——— */
+
+.obra01Head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.7rem;
+  margin-bottom: var(--space-l);
+}
+
+.imgWide {
+  height: clamp(24rem, 74vh, 46rem);
+  aspect-ratio: auto;
+}
+
+.obra01Body {
+  position: relative;
+}
+
+.obraTitle {
+  margin: -2.6rem 0 0;
+  font-size: clamp(2.5rem, 1.4rem + 5.5vw, 5.5rem);
+  text-transform: uppercase;
+  line-height: 0.98;
+}
+
+.obraTitleInner {
+  background: var(--base);
+  padding: 0.08em 0.25em 0.08em 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.obra01Grid {
+  display: grid;
+  gap: var(--space-m);
+  padding-top: var(--space-l);
+}
+
+@media (min-width: 900px) {
+  .obra01Grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+/* ——— OBRA 02 — variação ——— */
+
+.obra02Grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 900px) {
+  .obra02Grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .obra02Text {
+    border-left: 1px solid var(--line-strong);
+    padding-left: var(--space-m);
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-m));
+  }
+}
+
+.obra02Text {
+  display: grid;
+  gap: var(--space-s);
+  align-content: start;
+}
+
+.obraTitleSmall {
+  font-size: clamp(2rem, 1.3rem + 3.4vw, 3.5rem);
+  text-transform: uppercase;
+}
+
+.imgWide2 {
+  aspect-ratio: 3 / 2;
+  max-height: 62vh;
+}
+
+/* ——— OBRA 03 — respiro ——— */
+
+.obra03 {
+  padding-bottom: var(--space-2xl);
+}
+
+.obra03Grid {
+  display: grid;
+  gap: var(--space-l);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .obra03Grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .obra03Text {
+    padding-top: var(--space-xl);
+  }
+}
+
+.obra03Text {
+  display: grid;
+  gap: var(--space-s);
+  align-content: start;
+}
+
+.imgDetail {
+  aspect-ratio: 3 / 4;
+  max-height: 68vh;
+}
+
+/* ——— Mobile: remove sobreposição quando prejudica leitura ——— */
+
+@media (max-width: 640px) {
+  .obraTitle {
+    margin-top: var(--space-s);
+  }
+
+  .imgWide {
+    height: 56vh;
+  }
+}
