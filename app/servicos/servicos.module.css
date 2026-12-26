@@ -1,0 +1,21 @@
+.grupo { display: grid; grid-template-columns: 1fr 3fr; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding: clamp(3.5rem, 7vw, 6.5rem) var(--margem); }
+.grupo:nth-of-type(even) { background: var(--azul-claro); }
+.grupo h2 { position: sticky; top: calc(var(--topo) + 1.5rem); align-self: start; font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
+.grupo > ul { display: grid; gap: clamp(2.5rem, 5vw, 4rem); padding: 0; list-style: none; }
+.grupo > ul > li { display: grid; grid-template-columns: 2fr 3fr; gap: clamp(1.25rem, 3vw, 3rem); align-items: center; }
+.foto { aspect-ratio: 5 / 6; max-height: 26rem; width: 100%; }
+.linha { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.linha h3 { font-size: clamp(1.3rem, 2.2vw, 1.9rem); }
+.preco { font-size: 1.5rem; font-weight: 600; white-space: nowrap; }
+.resumo { margin-top: .75rem; max-width: 50ch; font-size: 1.1rem; }
+.inclui { margin: 1rem 0 1.5rem; padding-left: 1.1rem; }
+.inclui li { padding: .12rem 0; }
+.inclui li::marker { color: var(--laranja); }
+@media (max-width: 1000px) {
+  .grupo { grid-template-columns: 1fr; }
+  .grupo h2 { position: static; }
+}
+@media (max-width: 700px) {
+  .grupo > ul > li { grid-template-columns: 1fr; }
+  .foto { aspect-ratio: 5 / 4; }
+}

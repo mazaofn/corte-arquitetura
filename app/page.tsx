@@ -1,128 +1,122 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Corte } from "@/components/Corte";
-import { Credito, Foto } from "@/components/Foto";
-import { casaPorSlug, type Casa } from "@/lib/casas";
-import { fotos, type FotoId } from "@/lib/fotos";
+import { Foto } from "@/components/Foto";
+import { Logo } from "@/components/Logo";
+import { MontarDegrade } from "@/components/MontarDegrade";
+import { Perguntas } from "@/components/Perguntas";
+import { Vitrine } from "@/components/Vitrine";
+import { quadro } from "@/config/agenda";
+import { marca } from "@/config/marca";
 import s from "./page.module.css";
 
-const stahl = casaPorSlug("stahl")!;
-const cascata = casaPorSlug("cascata")!;
-const tugendhat = casaPorSlug("tugendhat")!;
-const vidro = casaPorSlug("vidro")!;
-const farnsworth = casaPorSlug("farnsworth")!;
+export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/", images: [marca.imagem] } };
 
-const materias: { casa: Casa; foto: FotoId; materia: string }[] = [
-  { casa: stahl, foto: "stahl-bloco", materia: "Bloco de concreto" },
-  { casa: cascata, foto: "cascata-rio", materia: "Arenito" },
-  { casa: tugendhat, foto: "tug-ebano", materia: "Madeira escura" },
-  { casa: vidro, foto: "vidro-reflexo", materia: "Vidro" },
-  { casa: farnsworth, foto: "farn-degraus", materia: "Aço branco" },
+const sessao = [
+  { t: "Primeiro, a conversa", d: "Você conta como usa o cabelo no dia a dia e o que incomoda nele. A altura e os pentes são combinados antes de ligar a máquina." },
+  { t: "Depois, o corte", d: "Lavagem, corte e contorno na navalha. O tempo é só seu: ninguém é encaixado no meio do seu horário." },
+  { t: "No fim, o espelho", d: "O espelho de mão vai atrás da sua cabeça. Você olha a nuca com calma e pede o ajuste que quiser." },
 ];
-
-function Apresenta({ casa }: { casa: Casa }) {
-  return (
-    <div className={s.apresenta}>
-      <h3 id={`c-${casa.slug}`}>{casa.nome}</h3>
-      <p className={s.autoria}>
-        {casa.arquiteto}
-        <br />
-        {casa.lugar}, {casa.ano}
-      </p>
-      <p>{casa.frase}</p>
-      <Link className="link" href={`/casas/${casa.slug}`}>
-        Ver a {casa.nome}
-      </Link>
-    </div>
-  );
-}
 
 export default function Inicio() {
   return (
-    <div data-cor="stahl">
-      <Corte
-        fora={fotos[stahl.fora]}
-        dentro={fotos[stahl.dentro]}
-        nome={stahl.nome}
-        creditos={
-          <>
-            <Link href="/casas/stahl">{stahl.nome}</Link>, {stahl.arquiteto}, {stahl.ano}. <Credito id={stahl.fora} />
-          </>
-        }
-      >
-        <h1 id="titulo" className={s.titulo}>
-          Para entender uma casa, é preciso abri-la.
-        </h1>
-      </Corte>
-
-      <section className={s.casas} id="casas" aria-labelledby="casas-titulo">
-        <div className={s.intro}>
-          <h2 id="casas-titulo">Cinco casas para aprender a olhar</h2>
-          <p>
-            A CORTE lê casas antes de desenhar casas. Estas cinco existem, foram projetadas por outros arquitetos e estão aqui
-            como referência. Nenhuma é obra nossa.
-          </p>
+    <>
+      <section className={s.hero}>
+        <Logo tamanho="grande" className={s.nome} />
+        <Image className={s.pessoa} src="/fotos/nuca-recorte.webp" alt="Pessoa de costas, com o cabelo curto e a nuca aparada" width={1597} height={1542} sizes="(max-width: 900px) 108vw, 50vw" preload />
+        <div className={s.proposta}>
+          <h1>
+            Corte <span>bem-feito</span> até na nuca.
+          </h1>
+          <p>Cabelo e barba com hora marcada. Você só levanta da cadeira depois de conferir a nuca no espelho.</p>
+          <div className={s.acoes}>
+            <Link href="/agendar" className={`botao ${s.principal}`}>
+              Agendar horário
+            </Link>
+            <a href="#servicos" className="elo">
+              Ver serviços e preços
+            </a>
+          </div>
         </div>
-        <ul className={s.materias}>
-          {materias.map(({ casa, foto, materia }) => (
-            <li key={casa.slug} style={{ "--etiqueta": `var(--${casa.slug})` } as React.CSSProperties}>
-              <Foto id={foto} sizes="(max-width: 75rem) 35rem, 36vw" />
-              <Link href={`/casas/${casa.slug}`}>
-                <strong>{casa.nome}</strong>
-                <span>{materia}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <p className={s.selo}>{marca.aviso}</p>
       </section>
 
-      <article className={`${s.campo} ${s.cascata}`} aria-labelledby="c-cascata">
-        <Foto id="cascata-ponte" sizes="(max-width: 62rem) 100vw, 85vw" />
-        <div className={s.lado}>
-          <Foto id="cascata-canto" sizes="(max-width: 62rem) 100vw, 38vw" />
-          <Apresenta casa={cascata} />
-        </div>
-      </article>
-
-      <article className={`${s.campo} ${s.tugendhat}`} aria-labelledby="c-tugendhat">
-        <Foto id="tug-onix" sizes="100vw" />
-        <Apresenta casa={tugendhat} />
-      </article>
-
-      <article className={`${s.campo} ${s.vidro}`} aria-labelledby="c-vidro">
-        <Apresenta casa={vidro} />
-        <Foto id="vidro-sob" sizes="(max-width: 62rem) 100vw, 62vw" />
-      </article>
-
-      <article className={`${s.campo} ${s.farnsworth}`} aria-labelledby="c-farnsworth">
-        <Foto id="farn-balanco" sizes="(max-width: 48rem) 100vw, 75vw" />
-        <Foto id="farn-nucleo" sizes="(max-width: 48rem) 100vw, 50vw" />
-        <Apresenta casa={farnsworth} />
-      </article>
-
-      <section className={s.escritorio} aria-labelledby="escritorio-titulo">
-        <h2 id="escritorio-titulo">A parede é rosa por um motivo.</h2>
-        <div className={s.prosa}>
-          <p>
-            Em desenhos de arquitetura do século XVIII, a alvenaria cortada era pintada de carmim, para ninguém confundir
-            parede com vazio. A CORTE manteve a convenção: neste site, o rosa marca a passagem entre fora e dentro.
-          </p>
-          <Link className="link" href="/escritorio">
-            Como o escritório trabalha
-          </Link>
-        </div>
-        <Foto id="pet-peterson" className={s.detalhe} sizes="(max-width: 48rem) 145vw, 75vw" legenda="Casa Peterson, Guy Peterson, Flórida" />
+      <section id="servicos" className={s.servicos} aria-labelledby="t-servicos">
+        <h2 id="t-servicos">O que vamos fazer hoje?</h2>
+        <Vitrine />
       </section>
 
-      <section className={s.convite} aria-labelledby="convite-titulo">
-        <Foto id="pet-lebaron" sizes="(max-width: 48rem) 100vw, 58vw" legenda="Casa LeBaron, Guy Peterson, Flórida" />
+      <section className={s.sessao} aria-labelledby="t-sessao">
+        <Foto id="corte-tesoura" sizes="(max-width: 860px) 100vw, 45vw" className={s.sessaoFoto} />
         <div>
-          <h2 id="convite-titulo">E a sua, como seria por dentro?</h2>
-          <p>Conte como é o terreno e que matéria atrai você. As respostas viram uma mensagem pronta para copiar.</p>
-          <Link className="botao" href="/contato">
-            Começar a conversa
+          <h2 id="t-sessao">Uma pessoa por vez, do começo ao fim.</h2>
+          <ol>
+            {sessao.map((x) => (
+              <li key={x.t}>
+                <h3>{x.t}</h3>
+                <p>{x.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <MontarDegrade />
+
+      <section className={s.casa} aria-labelledby="t-casa">
+        <Foto id="salao-espelhos" sizes="100vw" className={s.casaFoto} />
+        <div className={s.casaTexto}>
+          <h2 id="t-casa">Luz clara, espelho grande e nenhuma pressa.</h2>
+          <p>Dá para ver o corte de verdade, porque a luz não esconde nada. Música baixa, café passado e conversa só se você quiser.</p>
+          <Link href="/casa" className="elo">
+            Conhecer a casa
           </Link>
         </div>
       </section>
-    </div>
+
+      <section className={s.costas} aria-labelledby="t-costas">
+        <div className={s.costasTopo}>
+          <h2 id="t-costas">O lado que todo mundo vê, menos você.</h2>
+          <Link href="/galeria" className="elo">
+            Abrir a galeria
+          </Link>
+        </div>
+        <div className={s.fila} tabIndex={0} role="group" aria-label="Fotos de cortes vistos de trás">
+          <Foto id="nuca-tatuada" sizes="(max-width: 760px) 66vw, 24vw" />
+          <Foto id="nuca-raspada" sizes="(max-width: 760px) 66vw, 24vw" />
+          <Foto id="nuca-loira" sizes="(max-width: 760px) 66vw, 24vw" />
+          <Foto id="degrade-topete" sizes="(max-width: 760px) 66vw, 24vw" />
+        </div>
+        <p className="nota">Fotos ilustrativas de bancos de imagem. As pessoas não são clientes nem equipe da Nuca.</p>
+      </section>
+
+      <section className={s.perguntas} aria-labelledby="t-perguntas">
+        <div>
+          <h2 id="t-perguntas">Antes de marcar</h2>
+          <Link href="/contato#perguntas" className="elo">
+            Ver todas as perguntas
+          </Link>
+        </div>
+        <Perguntas resumo />
+      </section>
+
+      <section className={s.fim} aria-labelledby="t-fim">
+        <div>
+          <h2 id="t-fim">Sua cadeira está livre quando?</h2>
+          <dl>
+            {quadro.map((q) => (
+              <div key={q.dias}>
+                <dt>{q.dias}</dt>
+                <dd>{q.horas}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/agendar" className="botao">
+            Agendar horário
+          </Link>
+          <p className="nota">Horários ilustrativos. O agendamento é uma demonstração.</p>
+        </div>
+        <Foto id="nuca-azul" sizes="(max-width: 860px) 100vw, 60vw" className={s.fimFoto} />
+      </section>
+    </>
   );
 }

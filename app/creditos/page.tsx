@@ -1,60 +1,42 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { fotos } from "@/lib/fotos";
-import { site } from "@/lib/site";
+import { marca } from "@/config/marca";
+import { fotos, licenca } from "@/lib/fotos";
 import s from "./creditos.module.css";
 
-const description = "Autoria, origem e licença de cada fotografia usada no site da CORTE, escritório de arquitetura fictício.";
+const description = "Autoria, origem e licença das fotografias do site.";
 
 export const metadata: Metadata = {
   title: "Créditos das fotos",
   description,
   alternates: { canonical: "/creditos" },
-  openGraph: { title: "Créditos das fotos | CORTE Arquitetura", description, url: "/creditos", images: [site.imagem] },
+  openGraph: { title: "Créditos das fotos", description, url: "/creditos", images: [marca.imagem] },
 };
-
-const obras = [...new Set(Object.values(fotos).map((f) => f.obra))];
 
 export default function Creditos() {
   return (
-    <div className={s.pagina}>
-      <header className={s.cabeca}>
-        <h1>Quem projetou, quem fotografou</h1>
-        <div>
-          <p>
-            Todas as fotos mostram construções reais, projetadas por outros arquitetos. Aqui elas são referência editorial: não são
-            obras da CORTE, e seus autores não têm relação com este site.
-          </p>
-          <p>
-            Os arquivos vêm do Wikimedia Commons, com licença que permite uso comercial. Foram reduzidos e aparecem recortados para
-            caber na página. As versões daqui seguem a mesma licença do original.
-          </p>
-        </div>
+    <>
+      <header className="abertura">
+        <h1>Créditos das fotos</h1>
+        <p>
+          Todas as fotos são reais e foram publicadas na Unsplash sob a <a href={licenca.url}>{licenca.nome}</a>, que permite uso comercial. As pessoas
+          fotografadas não trabalham na Nuca nem a recomendam.
+        </p>
       </header>
-      {obras.map((obra) => (
-        <section key={obra} className={s.obra}>
-          <h2>{obra}</h2>
-          <ul>
-            {Object.entries(fotos)
-              .filter(([, f]) => f.obra === obra)
-              .map(([id, f]) => (
-                <li key={id}>
-                  <Image src={f.src} alt="" width={f.w} height={f.h} sizes="(max-width: 48rem) 45vw, 20vw" />
-                  <p>
-                    {f.alt}. Foto: <span translate="no">{f.autor}</span>.
-                  </p>
-                  <p>
-                    <a href={f.pagina}>
-                      Original<span className={s.oculto}>: {f.titulo}</span>
-                    </a>
-                    {" · "}
-                    {f.licencaUrl ? <a href={f.licencaUrl}>{f.licenca}</a> : f.licenca}
-                  </p>
-                </li>
-              ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+      <ul className={s.lista}>
+        {Object.values(fotos).map((f) => (
+          <li key={f.src}>
+            <Image src={f.src} alt="" width={f.w} height={f.h} sizes="96px" />
+            <div>
+              <p>{f.alt}</p>
+              <p>
+                Foto de <a href={f.pagina}>{f.autor}</a>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className={`nota ${s.nota}`}>Na página inicial, a foto de abertura aparece com o fundo branco removido. Nenhuma outra foto teve o conteúdo alterado.</p>
+    </>
   );
 }

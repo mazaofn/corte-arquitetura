@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
-import { casas } from "@/lib/casas";
-import { site } from "@/lib/site";
+import { marca, menu } from "@/config/marca";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", ...casas.map((c) => `/casas/${c.slug}`), "/escritorio", "/contato", "/creditos"].map((rota) => ({ url: `${site.url}${rota || "/"}` }));
+  return ["", ...menu.map((m) => m.href), "/agendar", "/creditos"].map((r) => ({ url: `${marca.url}${r}` }));
 }

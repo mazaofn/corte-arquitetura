@@ -1,0 +1,4 @@
+.pagina { min-height: 100vh; padding: clamp(1.75rem, 4vw, 3.5rem) var(--margem) var(--secao); background: var(--azul); }
+.pagina h1 { font-size: clamp(2rem, 4.4vw, 4rem); }
+.pagina header p { margin-top: .9rem; max-width: 60ch; font-size: 1.1rem; }
+.espera { margin-top: 2rem; min-height: 40rem; }

@@ -1,0 +1,34 @@
+.secao { display: grid; grid-template-columns: 1fr 1fr; background: var(--laranja); }
+.texto { padding: var(--secao) var(--margem) clamp(2.5rem, 5vw, 4.5rem); }
+.texto > p { margin-top: 1.25rem; max-width: 46ch; font-size: 1.15rem; }
+.foto { grid-column: 2; grid-row: 1; min-height: 28rem; background: none; }
+.lado { grid-column: 1 / -1; padding: 0 var(--margem) var(--secao); }
+.controles { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
+.controles fieldset { min-width: 0; padding: 0; border: 0; }
+.controles legend { margin-bottom: .5rem; padding: 0; font-weight: 600; }
+.controles p { margin-top: .5rem; }
+.opcoes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.opcoes label { position: relative; }
+.opcoes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcoes span { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 2px solid var(--castanho); border-radius: 99px; font: 400 1.1rem/1 var(--titulo); transition: background .15s, color .15s; }
+.opcoes input:hover:not(:disabled) + span { background: rgb(43 18 10 / .14); }
+.opcoes input:checked + span { background: var(--castanho); color: #fff; }
+.opcoes input:disabled { cursor: not-allowed; }
+.opcoes input:disabled + span { border-style: dotted; opacity: .55; }
+.opcoes input:focus-visible + span { outline: 3px solid var(--castanho); outline-offset: 3px; }
+.fios { display: flex; align-items: end; justify-content: space-between; height: clamp(9rem, 19vw, 16rem); }
+.fios i { width: .8%; height: 100%; background: var(--castanho); transform-origin: bottom; transition: transform .4s cubic-bezier(.2, .8, .3, 1); }
+.pontas { display: flex; justify-content: space-between; padding-top: .6rem; border-top: 3px solid var(--castanho); }
+.pedido { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2.5rem; margin-top: 2rem; }
+.pedido p { font: 400 clamp(1.25rem, 2.3vw, 2rem)/1.15 var(--titulo); letter-spacing: -.015em; max-width: 28ch; }
+.pedido p span { display: block; margin-bottom: .35rem; font: 600 1.05rem/1.3 var(--texto); letter-spacing: 0; }
+@media (max-width: 480px) {
+  .opcoes { flex-wrap: nowrap; gap: .3rem; }
+  .opcoes label { flex: 0 1 2.9rem; }
+  .opcoes span { width: auto; }
+}
+@media (max-width: 860px) {
+  .secao { grid-template-columns: 1fr; }
+  .texto { padding-top: 3.5rem; }
+  .foto { grid-column: 1; grid-row: auto; order: -1; min-height: 0; aspect-ratio: 5 / 4; }
+}

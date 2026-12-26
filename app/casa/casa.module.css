@@ -1,0 +1,26 @@
+.topo { display: grid; grid-template-columns: 11fr 9fr; background: var(--azul); }
+.topo > div:first-child { padding: clamp(2.5rem, 6vw, 5.5rem) var(--margem); align-self: center; }
+.topo h1 { font-size: clamp(2.1rem, 4.6vw, 4.4rem); }
+.topo p { margin-top: 1.75rem; max-width: 50ch; font-size: 1.2rem; }
+.topoFoto { min-height: min(46rem, calc(100svh - var(--topo))); }
+.combinados { padding: var(--secao) var(--margem); }
+.combinados h2 { max-width: 16ch; }
+.combinados dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(2rem, 6vw, 6rem); margin: clamp(2rem, 4vw, 3.5rem) 0 0 auto; max-width: 62rem; }
+.combinados dt { font: 400 clamp(1.2rem, 1.9vw, 1.6rem)/1.15 var(--titulo); letter-spacing: -.015em; }
+.combinados dd { margin: .5rem 0 0; max-width: 44ch; }
+.ambiente { display: grid; grid-template-columns: 2fr 3fr; gap: clamp(1.75rem, 5vw, 5rem); padding: var(--secao) var(--margem); background: var(--azul-claro); }
+.ambiente p { margin: 1.25rem 0 clamp(2rem, 4vw, 3.5rem); max-width: 54ch; font-size: 1.1rem; }
+.alta { min-height: 100%; }
+.larga { aspect-ratio: 16 / 10; }
+.fim { display: grid; grid-template-columns: 1fr 1fr; background: var(--laranja); }
+.fim > div:last-child { padding: var(--secao) var(--margem); align-self: center; }
+.fim p { margin: 1.25rem 0 2rem; max-width: 44ch; font-size: 1.15rem; }
+.fimFoto { min-height: 30rem; }
+.nota { padding: 1.25rem var(--margem); }
+@media (max-width: 860px) {
+  .topo, .ambiente, .fim { grid-template-columns: 1fr; }
+  .topoFoto { min-height: 0; aspect-ratio: 1; }
+  .alta { min-height: 0; aspect-ratio: 4 / 5; }
+  .fimFoto { min-height: 0; aspect-ratio: 5 / 4; }
+}
+@media (max-width: 620px) { .combinados dl { grid-template-columns: 1fr; } }

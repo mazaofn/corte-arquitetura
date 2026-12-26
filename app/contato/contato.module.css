@@ -1,39 +1,22 @@
-.cabeca {
-  display: grid;
-  grid-template-columns: 58fr 42fr;
-  align-items: end;
-  gap: 1.5rem var(--margem);
-  padding: clamp(3rem, 7vw, 6rem) var(--margem) clamp(2rem, 4vw, 3rem);
-  background: var(--cor);
+.topo { display: grid; grid-template-columns: 1fr 1fr; background: var(--azul); }
+.topo > div:first-child { padding: clamp(2.5rem, 6vw, 5.5rem) var(--margem); align-self: center; }
+.topo p { margin: 1.5rem 0 2rem; max-width: 46ch; font-size: 1.2rem; }
+.foto { min-height: clamp(22rem, 58vh, 38rem); }
+.canais { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem clamp(2rem, 8vw, 8rem); padding: var(--secao) var(--margem); }
+.canais h2, .perguntas h2 { margin-bottom: 1.75rem; }
+.canais h2 { font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
+.canais dl div { display: grid; grid-template-columns: 8rem 1fr; gap: .25rem 1.5rem; padding: .7rem 0; }
+.canais dt { font-weight: 600; }
+.canais dd { margin: 0; max-width: 46ch; }
+.canais .horas div { grid-template-columns: 1fr auto; padding: .4rem 0; }
+.canais .horas + p { margin-top: .75rem; }
+.perguntas { padding: var(--secao) var(--margem); background: var(--azul-claro); }
+.perguntas > div { max-width: 56rem; }
+.zentrix { padding: clamp(3.5rem, 7vw, 6rem) var(--margem); background: var(--laranja); }
+.zentrix p { margin-top: 1rem; max-width: 56ch; font-size: 1.2rem; }
+.zentrix a { font-weight: 650; }
+@media (max-width: 860px) {
+  .topo, .canais { grid-template-columns: 1fr; }
+  .foto { min-height: 0; aspect-ratio: 5 / 4; }
 }
-.cabeca h1 {
-  max-width: 8em;
-  font-size: clamp(3rem, 1.5rem + 6vw, 7rem);
-}
-.cabeca p {
-  max-width: 24em;
-  font-size: var(--lead);
-  line-height: 1.35;
-}
-.real {
-  display: grid;
-  grid-template-columns: 58fr 42fr;
-  gap: 1.5rem var(--margem);
-  padding: var(--respiro) var(--margem);
-}
-.real h2 {
-  max-width: 9em;
-  font-size: var(--medio);
-}
-.real p {
-  max-width: 28em;
-  margin-bottom: 0.5rem;
-  font-size: var(--lead);
-  line-height: 1.35;
-}
-@media (max-width: 48rem) {
-  .cabeca,
-  .real {
-    grid-template-columns: 1fr;
-  }
-}
+@media (max-width: 480px) { .canais dl:not(.horas) div { grid-template-columns: 1fr; } }

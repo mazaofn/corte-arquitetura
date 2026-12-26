@@ -1,40 +1,49 @@
-# CORTE Arquitetura
+# Nuca Barbearia
 
-Site de um escritório de arquitetura **fictício**, criado pela [Zentrix Interactive](https://zentrixinteractive.com) como projeto conceitual de direção de arte, UX/UI e desenvolvimento web.
+Site conceitual de uma barbearia fictícia, criado pela Zentrix Interactive para demonstrar presença digital e agendamento. A marca, os preços, os horários e as vagas são demonstrativos.
 
-A CORTE não tem equipe, clientes nem obras. As casas mostradas no site são **reais, de outros arquitetos**, e aparecem como referência editorial, com autoria, lugar, ano e crédito do fotógrafo.
+## A marca
 
-## Conceito
+A nuca é a parte do corte que o cliente não vê, e a que denuncia um trabalho apressado. A Nuca promete o contrário: o atendimento só termina depois que o espelho de mão mostra a parte de trás.
 
-Para entender uma casa, é preciso abri-la. Cada casa é apresentada por fora e por dentro ao mesmo tempo, com uma parede rosa que o visitante move entre as duas fotografias. O rosa vem do carmim usado em desenhos do século XVIII para marcar a alvenaria cortada.
+- **Cores:** azul do avental `#c9d6f2`, laranja do couro `#f2581d`, castanho do cabelo `#2b120a` e branco.
+- **Tipos:** Special Gothic Expanded One nos títulos e Special Gothic no texto.
+- **Logotipo:** o nome com a base cortada em faixas cada vez mais finas, como um degradê. Fica em `components/Logo.tsx`.
+- **Nome:** passou só por uma busca rápida na internet. Isso não é pesquisa de marca nem garantia de disponibilidade.
 
-## Páginas
-
-| Rota | Conteúdo |
-|---|---|
-| `/` | Abertura, cinco casas de referência, conceito e convite |
-| `/casas/[slug]` | Leitura de cada casa: `stahl`, `cascata`, `tugendhat`, `vidro`, `farnsworth` |
-| `/escritorio` | Método, serviços e processo |
-| `/contato` | Três escolhas com fotografia, que viram uma mensagem para copiar. Nada é enviado |
-| `/creditos` | Autoria, origem e licença de cada foto |
-
-## Direção visual
-
-- **Fotografia** como protagonista, encostada em campos de cor inteiros, sem vãos nem cartões.
-- **Cores:** rosa `#f4768d`, tinta `#10201c`, gesso `#dde3e0` e um campo por casa: azul, ocre, vermelho, verde e folha.
-- **Tipografia:** Familjen Grotesk.
-
-## Imagens
-
-Origem, autor e licença estão em [`CREDITOS_IMAGENS.md`](CREDITOS_IMAGENS.md) e em `lib/fotos.ts`. Não inclua foto sem registrar os dois.
-
-## Desenvolvimento
+## Rodar
 
 ```bash
 npm install
 npm run dev
-npm run build
-npm run lint
 ```
 
-Next.js, React, TypeScript e CSS Modules.
+Verificações: `npm run typecheck`, `npm run lint` e `npm run build`.
+
+## Onde trocar os dados
+
+| Arquivo | O que guarda |
+|---|---|
+| `config/marca.ts` | Nome, frase, avisos, menu e endereço do site |
+| `config/servicos.ts` | Serviços, descrições, durações, preços e fotos |
+| `config/agenda.ts` | Dias, turnos, intervalo, antecedência e ocupação simulada |
+| `config/contato.ts` | WhatsApp, endereço e redes, vazios de propósito |
+| `config/perguntas.ts` | Perguntas frequentes |
+| `lib/fotos.ts` | Fotos, textos alternativos e autoria |
+
+`NEXT_PUBLIC_SITE_URL` define o endereço usado em links canônicos, mapa do site e imagem de compartilhamento.
+
+## Agendamento
+
+`components/Agendamento.tsx` cuida da tela, `lib/agenda.ts` calcula dias e vagas e `lib/reserva.ts` valida e entrega o pedido. Hoje o canal ativo é o de demonstração: ele espera um segundo, não envia, não grava e não reserva nada.
+
+Para operar de verdade:
+
+1. Implemente `CanalDeReserva` em `lib/reserva.ts`, para WhatsApp, sistema de agenda ou API própria, e troque a exportação `canal`. O texto pronto está em `mensagemDoPedido`.
+2. Substitua `vagas` por uma consulta à agenda real. O servidor precisa conferir a vaga de novo ao receber o pedido.
+3. Inclua aviso de privacidade e base legal para tratar nome e telefone.
+4. Remova os avisos de demonstração.
+
+## Fotos
+
+Autoria, origem e licença estão em [CREDITOS_IMAGENS.md](CREDITOS_IMAGENS.md) e na página `/creditos`.

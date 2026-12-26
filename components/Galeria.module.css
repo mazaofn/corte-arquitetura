@@ -1,0 +1,20 @@
+.galeria { padding: clamp(1.5rem, 3vw, 2.5rem) var(--margem) var(--secao); }
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
+.filtros button, .botoes button { min-height: 2.75rem; padding: 0 1.15rem; border: 2px solid var(--castanho); border-radius: 99px; background: none; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
+.filtros button:hover { background: var(--azul); }
+.filtros button[aria-pressed="true"] { background: var(--castanho); color: #fff; }
+.filtros span { margin-left: .5rem; color: var(--suave); }
+.mural { columns: 4; column-gap: .75rem; padding: 0; list-style: none; }
+.mural li { break-inside: avoid; margin-bottom: .75rem; }
+.mural button { display: block; width: 100%; padding: 0; border: 0; background: var(--azul); overflow: hidden; cursor: zoom-in; }
+.mural img { display: block; width: 100%; height: auto; transition: scale .5s cubic-bezier(.2, .8, .3, 1); }
+.mural button:hover img { scale: 1.03; }
+.janela { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 1rem var(--margem); border: 0; background: var(--azul); color: var(--castanho); }
+.janela[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .75rem; }
+.janela figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .75rem; min-height: 0; }
+.janela img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.janela figcaption { text-align: center; }
+.botoes { display: flex; justify-content: center; gap: .5rem; }
+.botoes button:hover { background: var(--castanho); color: #fff; }
+@media (max-width: 1000px) { .mural { columns: 3; } }
+@media (max-width: 600px) { .mural { columns: 2; column-gap: .5rem; } .mural li { margin-bottom: .5rem; } }

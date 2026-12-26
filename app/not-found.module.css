@@ -1,20 +1,5 @@
-.vazio {
-  display: grid;
-  justify-items: start;
-  padding: clamp(3rem, 7vw, 6rem) var(--margem) 0;
-}
-.vazio h1 {
-  max-width: 10em;
-  font-size: var(--titulo);
-}
-.vazio p {
-  margin-block: 1.25rem 2rem;
-  font-size: var(--lead);
-}
-.foto {
-  margin-top: 4rem;
-  margin-inline: calc(-1 * var(--margem));
-  width: 100vw;
-  max-width: calc(100% + 2 * var(--margem));
-  aspect-ratio: 2 / 1;
-}
+.pagina { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - var(--topo)); background: var(--azul); }
+.pagina > div:first-child { padding: 3rem var(--margem); align-self: center; }
+.pagina p { margin: 1.25rem 0 2rem; font-size: 1.2rem; }
+.foto { min-height: 22rem; }
+@media (max-width: 860px) { .pagina { grid-template-columns: 1fr; } }
