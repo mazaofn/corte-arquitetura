@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "@/components/motion/motion";
 import styles from "./Manifesto.module.css";
 
@@ -14,12 +15,6 @@ export function Manifesto() {
       aria-labelledby="manifesto-title"
     >
       <div className={`container ${styles.intro}`}>
-        <div className={styles.introTop}>
-          <p className="plate">03 — Manifesto</p>
-          <p className="plate" aria-hidden="true">
-            No que acreditamos
-          </p>
-        </div>
         <Reveal>
           <h2 id="manifesto-title" className={styles.tese}>
             Arquitetura não começa pela forma. Começa pelo que precisa
@@ -30,7 +25,6 @@ export function Manifesto() {
 
       <div className={`container ${styles.principios}`}>
         <article className={styles.principio} aria-labelledby="man-contexto">
-          <p className="plate">01</p>
           <Reveal>
             <h3 id="man-contexto" className={styles.nome}>
               Contexto
@@ -42,7 +36,6 @@ export function Manifesto() {
           </p>
         </article>
         <article className={styles.principio} aria-labelledby="man-proporcao">
-          <p className="plate">02</p>
           <Reveal>
             <h3 id="man-proporcao" className={styles.nome}>
               Proporção
@@ -54,7 +47,6 @@ export function Manifesto() {
           </p>
         </article>
         <article className={styles.principio} aria-labelledby="man-materia">
-          <p className="plate">03</p>
           <Reveal>
             <h3 id="man-materia" className={styles.nome}>
               Matéria
@@ -70,13 +62,12 @@ export function Manifesto() {
       <div className={`container ${styles.fotoWrap}`}>
         <Reveal variant="wipe">
           <figure className={styles.figura}>
-            <img
+            <Image
               src="/img/hero.jpg"
               alt="Passagem de arcos claros com escada, atravessada por luz natural"
               width={2200}
               height={2933}
-              loading="lazy"
-              decoding="async"
+              sizes="(min-width: 900px) 60vw, 100vw"
               className={styles.imgFoto}
             />
             <figcaption className={styles.legenda}>

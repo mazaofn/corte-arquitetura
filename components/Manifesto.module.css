@@ -12,15 +12,6 @@
   padding-bottom: var(--space-3xl);
 }
 
-.introTop {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-2xs) var(--space-m);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding-block: 0.7rem;
-}
 
 .tese {
   margin: 0;
@@ -53,7 +44,7 @@
 
 @media (min-width: 900px) {
   .principio {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: baseline;
   }
 }
@@ -104,10 +95,7 @@
 
 .legenda {
   padding-top: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--ink-2);
 }
 

@@ -42,12 +42,6 @@ export function Faq() {
   return (
     <section className={styles.faq} id="faq" aria-labelledby="faq-title">
       <div className={`container ${styles.intro}`}>
-        <div className={styles.introTop}>
-          <p className="plate">04 — FAQ</p>
-          <p className="plate" aria-hidden="true">
-            Cinco perguntas
-          </p>
-        </div>
         <Reveal>
           <h2 id="faq-title" className={styles.titulo}>
             Perguntas frequentes
@@ -71,13 +65,16 @@ export function Faq() {
                   className={styles.pergunta}
                   onClick={() => setAberta(open ? null : i)}
                 >
-                  <span className={styles.numero} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span className={styles.texto}>{item.q}</span>
-                  <span className={styles.sinal} aria-hidden="true">
-                    {open ? "—" : "+"}
-                  </span>
+                  <svg
+                    viewBox="0 0 20 20"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                    className={styles.sinal}
+                  >
+                    <path d={open ? "M1 10h18" : "M1 10h18M10 1v18"} />
+                  </svg>
                 </button>
               </h3>
               <div

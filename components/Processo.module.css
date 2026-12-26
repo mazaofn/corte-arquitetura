@@ -15,15 +15,6 @@
   padding-bottom: var(--space-3xl);
 }
 
-.introTop {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-2xs) var(--space-m);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding-block: 0.7rem;
-}
 
 .introTitle {
   margin: 0;
@@ -56,21 +47,7 @@
   text-wrap: pretty;
 }
 
-.verbos {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
 
-.verbos span:nth-child(odd) {
-  color: var(--ink);
-}
 
 /* ——— Linha de corte entre movimentos (mesma linguagem de HERO/OBRAS) ——— */
 
@@ -120,10 +97,7 @@
   justify-content: space-between;
   gap: var(--space-2xs) var(--space-m);
   padding-top: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--ink-2);
 }
 
@@ -156,33 +130,8 @@
   position: relative;
 }
 
-.talho {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 62%;
-  width: 2px;
-  background: var(--accent);
-}
 
-.talho b {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.5rem;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--on-dark);
-  background: var(--accent);
-  padding: 0.15rem 0.6rem;
-}
 
-.talhoHabitar {
-  left: 34%;
-}
 
 /* ——— 01 CONTEXTO: aberto, imagem dominante ——— */
 
@@ -220,19 +169,6 @@
   gap: var(--space-l);
 }
 
-.cortePlate {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--on-dark-2);
-  border-top: 1px solid var(--dark-2);
-  border-bottom: 1px solid var(--dark-2);
-  padding-block: 0.7rem;
-  display: flex;
-  justify-content: space-between;
-}
 
 .corteNome {
   margin: 0;
@@ -243,57 +179,19 @@
   color: var(--on-dark);
 }
 
-/* Corte: fotografia como demonstração — abertura, luz, matéria.
-   Protagonista do bloco escuro, composição assimétrica. */
 
-.corteFigura {
-  margin-left: 0;
-  background: transparent;
-}
 
-.corte .legenda {
-  color: var(--on-dark-2);
-}
 
-.imgCorte {
-  aspect-ratio: 16 / 10;
-  max-height: 78vh;
-}
 
-.talhoCorte {
-  left: 30%;
-}
 
-@media (min-width: 900px) {
-  .corteFigura {
-    margin-left: clamp(0rem, 8vw, 8rem);
-  }
-}
 
-.corteVerbos {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--on-dark);
-  border-top: 1px solid var(--dark-2);
-  padding-top: var(--space-s);
-}
-
-.corteVerbos span:nth-child(even) {
-  color: var(--accent);
-}
 
 .corteNota {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: var(--text-lead);
+  line-height: 1.55;
   color: var(--on-dark-2);
-  max-width: 52ch;
+  max-width: 44ch;
 }
 
 /* ——— 03 MATÉRIA: próximo. Díptico separado pelo corte. ——— */
@@ -306,7 +204,7 @@
 
 @media (min-width: 900px) {
   .materiaHead {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: end;
     gap: var(--space-l);
   }
@@ -394,21 +292,12 @@
     max-height: none;
   }
 
-  .imgCorte {
-    aspect-ratio: 4 / 3;
-    max-height: none;
-  }
 
   .imgDetalhe {
     aspect-ratio: 4 / 5;
     max-height: none;
   }
 
-  .talho b {
-    font-size: 0.65rem;
-    white-space: normal;
-    max-width: 12ch;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {  .figura img {

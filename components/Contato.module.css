@@ -13,18 +13,6 @@
   justify-items: start;
 }
 
-.plate {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--on-dark-2);
-  border-top: 1px solid var(--dark-2);
-  border-bottom: 1px solid var(--dark-2);
-  padding-block: 0.7rem;
-  width: 100%;
-}
 
 .titulo {
   margin: 0;
@@ -44,10 +32,7 @@
 }
 
 .cta {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-weight: 600;
   text-decoration: none;
   color: var(--ink);
   background: var(--base);
@@ -58,4 +43,10 @@
 .cta:hover {
   background: var(--accent);
   color: var(--on-dark);
+}
+
+.nota {
+  max-width: 52ch;
+  color: var(--on-dark-2);
+  font-size: 0.9375rem;
 }

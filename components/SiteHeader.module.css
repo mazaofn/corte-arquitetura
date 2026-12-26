@@ -40,10 +40,8 @@
 }
 
 .brandSub {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.22em;
   color: var(--ink-3);
+  font-weight: 500;
 }
 
 .nav {
@@ -53,24 +51,20 @@
 }
 
 .navLink {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 500;
   text-decoration: none;
   color: var(--ink-2);
   padding-block: 0.4rem;
 }
 
 .navLink:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .navCta {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 500;
   text-decoration: none;
   color: var(--on-dark);
   background: var(--ink);
@@ -81,8 +75,30 @@
   background: var(--accent);
 }
 
-@media (max-width: 560px) {
-  .navLink {
-    display: none;
+/* No celular a navegação desce para uma segunda linha, sempre à vista. */
+@media (max-width: 640px) {
+  .header,
+  .inner {
+    height: auto;
+  }
+
+  .inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 0.875rem;
+  }
+
+  .nav {
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .navLink,
+  .navCta,
+  .navCta:hover {
+    padding: 0.75rem 0;
+    background: none;
+    color: var(--ink);
   }
 }

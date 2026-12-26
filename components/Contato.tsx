@@ -13,7 +13,6 @@ export function Contato() {
       aria-labelledby="contato-title"
     >
       <div className={`container ${styles.inner}`}>
-        <p className={styles.plate}>05 — Contato</p>
         <Reveal>
           <h2 id="contato-title" className={styles.titulo}>
             Tem um espaço para transformar?
@@ -22,9 +21,13 @@ export function Contato() {
         <p className={styles.linha}>
           Vamos conversar sobre o que pode ser feito dele.
         </p>
-        <a className={styles.cta} href="mailto:contato@corte.arq.br">
-          Iniciar conversa
+        <a className={styles.cta} href="mailto:contato@corte.exemplo">
+          Escrever para o escritório
         </a>
+        <p className={styles.nota}>
+          O CORTE é um escritório fictício. O endereço contato@corte.exemplo é
+          ilustrativo e não recebe mensagens.
+        </p>
       </div>
     </section>
   );

@@ -2,19 +2,10 @@
    Título monumental + linha de corte + massa fotográfica. */
 
 .hero {
-  padding-top: var(--space-l);
+  padding-top: 0;
   padding-bottom: var(--space-2xl);
 }
 
-.heroTop {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-2xs) var(--space-m);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding-block: 0.7rem;
-}
 
 .heroTitleWrap {
   display: grid;
@@ -52,14 +43,11 @@
 
 .heroCta {
   justify-self: start;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-weight: 600;
   text-decoration: none;
   color: var(--on-dark);
   background: var(--ink);
-  padding: 0.85rem 1.25rem;
+  padding: 0.95rem 1.5rem;
 }
 
 .heroCta:hover {
@@ -109,47 +97,15 @@
   gap: var(--space-2xs) var(--space-m);
   border-top: 1px solid var(--line);
   padding: 0.6rem 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--ink-2);
 }
 
-.scale {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-}
 
-.scale i {
-  width: 1.4rem;
-  height: 0.55rem;
-  border: 1px solid var(--ink-3);
-  border-left: 0;
-}
 
-.scale i:first-of-type {
-  border-left: 1px solid var(--ink-3);
-}
 
-.scale i:nth-of-type(odd) {
-  background: var(--ink-3);
-}
 
-.scale b {
-  font-weight: 500;
-  margin-left: 0.7rem;
-}
 
-.coords {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
 
 @media (max-width: 640px) {
   .heroFigure img {

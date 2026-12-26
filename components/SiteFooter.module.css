@@ -1,8 +1,7 @@
 .footer {
   background: var(--dark);
   color: var(--on-dark-2);
-  border-top: 1px solid var(--dark);
-  margin-top: var(--section-space);
+  border-top: 1px solid #38342c;
 }
 
 .inner {
@@ -30,9 +29,8 @@
 }
 
 .mail {
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  letter-spacing: 0.08em;
+  padding-block: 0.25rem;
+  font-size: 0.9375rem;
   color: var(--on-dark);
   text-decoration: none;
   border-bottom: 1px solid var(--accent);
@@ -46,10 +44,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-s) var(--space-xl);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
 }
 
 .meta p {
@@ -58,7 +53,7 @@
 
 .disclaimer {
   margin: 0;
-  font-size: var(--text-small);
+  font-size: 0.9375rem;
   color: var(--on-dark-2);
   max-width: 60ch;
 }

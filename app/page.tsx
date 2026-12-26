@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/motion";
 import { Obras } from "@/components/Obras";
@@ -10,15 +11,7 @@ import styles from "./page.module.css";
 export default function CortePage() {
   return (
     <>
-      {/* LAB — hero isolado. Não é a landing final. */}
       <section className={styles.hero} id="topo" aria-labelledby="hero-title">
-        <div className={`container ${styles.heroTop}`}>
-          <p className="plate">Escritório — São Paulo</p>
-          <p className="plate" aria-hidden="true">
-            Prancha 01 — Corte A–A’
-          </p>
-        </div>
-
         <div className={`container ${styles.heroTitleWrap}`}>
           <Reveal>
             <h1 id="hero-title" className={styles.heroTitle}>
@@ -44,29 +37,18 @@ export default function CortePage() {
 
         <div className={`container ${styles.heroMediaWrap}`}>
           <figure className={styles.heroFigure}>
-            <img
+            <Image
               src="/img/casa-horizonte.jpg"
               alt="Casa contemporânea em concreto e vidro sob luz natural"
               width={1920}
               height={1080}
-              fetchPriority="high"
-              decoding="async"
+              preload
+              sizes="(min-width: 80rem) 80rem, 100vw"
             />
             <figcaption className={styles.heroCaption}>
               <span>Casa Horizonte — concreto, madeira, vidro</span>
-              <span className={styles.scale} aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-                <b>ESC 1:50</b>
-              </span>
             </figcaption>
           </figure>
-          <p className={styles.coords}>
-            23°33’S 46°38’W — luz natural, 16h40 — estudo
-          </p>
         </div>
       </section>
       <Obras />

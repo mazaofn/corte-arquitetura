@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "@/components/motion/motion";
 import styles from "./Obras.module.css";
 
@@ -10,12 +11,6 @@ export function Obras() {
     <section className={styles.obras} id="obras" aria-labelledby="obras-title">
       {/* Introdução */}
       <div className={`container ${styles.intro}`}>
-        <div className={styles.introTop}>
-          <p className="plate">01 — Obras</p>
-          <p className="plate" aria-hidden="true">
-            Três estudos
-          </p>
-        </div>
         <Reveal>
           <h2 id="obras-title" className={styles.introTitle}>
             Arquitetura residencial pensada a partir do espaço, da matéria e
@@ -27,21 +22,18 @@ export function Obras() {
       {/* OBRA 01 — impacto: massa horizontal + título sobreposto */}
       <article className={styles.obra01} aria-labelledby="obra-travessia">
         <div className={`container ${styles.obra01Head}`}>
-          <p className="plate">Nº 01 — Residência</p>
-          <p className="plate" aria-hidden="true">
-            Atibaia — SP · 2024
-          </p>
+          <p className="plate">Residência</p>
+          <p className="plate">Atibaia, SP, 2024</p>
         </div>
         <div className={`container ${styles.obra01Media}`}>
           <Reveal variant="wipe">
             <figure className={styles.figure}>
-              <img
+              <Image
                 src="/img/casa-travessia.jpg"
                 alt="Casa de volumes escuros com ripado de madeira iluminado ao entardecer"
                 width={1373}
                 height={2048}
-                loading="lazy"
-                decoding="async"
+                sizes="(min-width: 900px) 60vw, 100vw"
                 className={styles.imgWide}
               />
             </figure>
@@ -86,7 +78,7 @@ export function Obras() {
       <article className={styles.obra02} aria-labelledby="obra-patio">
         <div className={`container ${styles.obra02Grid}`}>
           <div className={styles.obra02Text}>
-            <p className="plate">Nº 02 — Residência</p>
+            <p className="plate">Residência</p>
             <Reveal>
               <h3 id="obra-patio" className={styles.obraTitleSmall}>
                 Casa Pátio
@@ -99,7 +91,7 @@ export function Obras() {
             <dl className={styles.specsCol}>
               <div>
                 <dt>Local</dt>
-                <dd>Valinhos — SP</dd>
+                <dd>Valinhos, SP</dd>
               </div>
               <div>
                 <dt>Ano</dt>
@@ -117,18 +109,16 @@ export function Obras() {
           </div>
           <Reveal variant="wipe" className={styles.obra02Media}>
             <figure className={styles.figure}>
-              <img
+              <Image
                 src="/img/casa-patio.jpg"
                 alt="Estar com parede de madeira e porta de vidro aberta para o pátio e o jardim"
                 width={2000}
                 height={1360}
-                loading="lazy"
-                decoding="async"
+                sizes="(min-width: 900px) 60vw, 100vw"
                 className={styles.imgWide2}
               />
               <figcaption className={styles.caption}>
                 <span>Estar e pátio — vidro, madeira, pedra</span>
-                <span aria-hidden="true">ESC 1:100</span>
               </figcaption>
             </figure>
           </Reveal>
@@ -145,19 +135,18 @@ export function Obras() {
         <div className={`container ${styles.obra03Grid}`}>
           <Reveal variant="wipe">
             <figure className={styles.figure}>
-              <img
+              <Image
                 src="/img/interior.jpg"
                 alt="Escada de madeira com guarda-corpo de aço e pendentes em interior de pé-direito duplo"
                 width={1373}
                 height={2048}
-                loading="lazy"
-                decoding="async"
+                sizes="(min-width: 900px) 60vw, 100vw"
                 className={styles.imgDetail}
               />
             </figure>
           </Reveal>
           <div className={styles.obra03Text}>
-            <p className="plate">Nº 03 — Reforma de interior</p>
+            <p className="plate">Reforma de interior</p>
             <Reveal>
               <h3 id="obra-vao" className={styles.obraTitleSmall}>
                 Casa Vão
@@ -171,7 +160,7 @@ export function Obras() {
             <dl className={styles.specsCol}>
               <div>
                 <dt>Local</dt>
-                <dd>São Paulo — SP</dd>
+                <dd>São Paulo, SP</dd>
               </div>
               <div>
                 <dt>Ano</dt>
