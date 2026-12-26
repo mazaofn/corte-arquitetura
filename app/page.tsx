@@ -50,6 +50,7 @@ export default function CortePage() {
               width={1920}
               height={1080}
               fetchPriority="high"
+              decoding="async"
             />
             <figcaption className={styles.heroCaption}>
               <span>Casa Horizonte — concreto, madeira, vidro</span>

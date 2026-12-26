@@ -20,19 +20,40 @@ const plex = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://corte-arquitetura.vercel.app/"),
   title: {
-    default: "Corte — Arquitetura residencial contemporânea",
-    template: "%s · Corte",
+    default: "CORTE — Arquitetura residencial autoral",
+    template: "%s · CORTE",
   },
   description:
-    "Escritório de arquitetura em São Paulo. Casas e interiores autorais — espaço, matéria e luz. Espaços pensados para permanecer.",
+    "Uma experiência digital construída a partir de espaço, matéria e proporção para um escritório de arquitetura residencial autoral. Projeto demonstrativo da Zentrix Interactive.",
+  publisher: "Zentrix Interactive",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Corte — Espaços pensados para permanecer",
+    title: "CORTE — Arquitetura residencial autoral",
     description:
-      "Arquitetura residencial e interiores: proporção, matéria e luz natural.",
-    type: "website",
-    siteName: "Corte",
+      "Uma experiência digital construída a partir de espaço, matéria e proporção para um escritório de arquitetura residencial autoral. Projeto demonstrativo da Zentrix Interactive.",
+    url: "https://corte-arquitetura.vercel.app/",
+    siteName: "Zentrix Interactive",
     locale: "pt_BR",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "CORTE — Arquitetura residencial autoral",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CORTE — Arquitetura residencial autoral",
+    description:
+      "Uma experiência digital construída a partir de espaço, matéria e proporção para um escritório de arquitetura residencial autoral. Projeto demonstrativo da Zentrix Interactive.",
+    images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
 };
@@ -59,6 +80,24 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "CORTE — Arquitetura residencial autoral",
+              url: "https://corte-arquitetura.vercel.app/",
+              inLanguage: "pt-BR",
+              description:
+                "Uma experiência digital construída a partir de espaço, matéria e proporção para um escritório de arquitetura residencial autoral. Projeto demonstrativo da Zentrix Interactive.",
+              publisher: {
+                "@type": "Organization",
+                name: "Zentrix Interactive",
+              },
+            }),
+          }}
+        />
       </body>
     </html>
   );

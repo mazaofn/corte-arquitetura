@@ -1,0 +1,81 @@
+/* NOT-FOUND — usa os tokens da prancha. Seca, técnica, sem ruído. */
+
+.wrap {
+  padding-block: clamp(4rem, 10vw, 8rem);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-l);
+  justify-items: start;
+  max-width: 48rem;
+}
+
+.rule {
+  width: 100%;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  line-height: 0.98;
+  text-wrap: balance;
+  max-width: 14ch;
+}
+
+.body {
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+.cta {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--on-dark);
+  background: var(--ink);
+  padding: 1rem 1.75rem;
+}
+
+.cta:hover {
+  background: var(--accent);
+}
+
+.ghost {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  padding: 1rem 1.75rem;
+}
+
+.ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
