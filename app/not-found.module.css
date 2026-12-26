@@ -1,81 +1,20 @@
-/* NOT-FOUND — usa os tokens da prancha. Seca, técnica, sem ruído. */
-
-.wrap {
-  padding-block: clamp(4rem, 10vw, 8rem);
-}
-
-.inner {
+.vazio {
   display: grid;
-  gap: var(--space-l);
   justify-items: start;
-  max-width: 48rem;
+  padding: clamp(3rem, 7vw, 6rem) var(--margem) 0;
 }
-
-.rule {
-  width: 100%;
-  border: 0;
-  border-top: 2px solid var(--ink);
-  margin: 0;
+.vazio h1 {
+  max-width: 10em;
+  font-size: var(--titulo);
 }
-
-.title {
-  margin: 0;
-  font-size: var(--text-h2);
-  line-height: 0.98;
-  text-wrap: balance;
-  max-width: 14ch;
+.vazio p {
+  margin-block: 1.25rem 2rem;
+  font-size: var(--lead);
 }
-
-.body {
-  margin: 0;
-  font-size: var(--text-lead);
-  line-height: 1.6;
-  color: var(--ink-2);
-  max-width: 40ch;
-}
-
-.meta {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
-  margin-top: var(--space-s);
-}
-
-.cta {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--on-dark);
-  background: var(--ink);
-  padding: 1rem 1.75rem;
-}
-
-.cta:hover {
-  background: var(--accent);
-}
-
-.ghost {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  padding: 1rem 1.75rem;
-}
-
-.ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent-hover);
+.foto {
+  margin-top: 4rem;
+  margin-inline: calc(-1 * var(--margem));
+  width: 100vw;
+  max-width: calc(100% + 2 * var(--margem));
+  aspect-ratio: 2 / 1;
 }

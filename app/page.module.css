@@ -1,114 +1,260 @@
-/* LAB — hero isolado. Direção: prancha habitada.
-   Título monumental + linha de corte + massa fotográfica. */
-
-.hero {
-  padding-top: 0;
-  padding-bottom: var(--space-2xl);
+.titulo {
+  max-width: 11em;
+  font-size: var(--titulo);
 }
-
-
-.heroTitleWrap {
+.casas {
+  padding-top: var(--respiro);
+}
+.intro {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-m);
-  padding-top: var(--space-xl);
-  padding-bottom: var(--space-l);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding-inline: var(--margem);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
 }
-
-.heroTitle {
-  font-size: var(--text-hero);
-  text-transform: uppercase;
-  max-width: none;
-  overflow-wrap: normal;
+.intro h2,
+.escritorio h2,
+.convite h2 {
+  max-width: 10em;
+  font-size: var(--medio);
 }
-
-.heroSub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-s) var(--space-xl);
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-s);
+.intro p {
+  max-width: 32em;
+  font-size: var(--lead);
+  line-height: 1.35;
 }
-
-.heroSub p {
-  margin: 0;
-  font-size: var(--text-lead);
-  line-height: 1.5;
-  color: var(--ink);
-  max-width: 30ch;
-  text-wrap: balance;
-}
-
-.heroCta {
-  justify-self: start;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--on-dark);
-  background: var(--ink);
-  padding: 0.95rem 1.5rem;
-}
-
-.heroCta:hover {
-  background: var(--accent);
-}
-
-/* Linha de corte: atravessa a viewport entre texto e imagem. */
-.cutLine {
-  position: relative;
-  border-top: 1px solid var(--line-strong);
-  margin-bottom: var(--space-m);
-}
-
-.cutLabel {
-  position: absolute;
-  top: -0.7rem;
-  left: var(--gutter);
-  background: var(--accent);
-  color: var(--on-dark);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.2em;
-  padding: 0.15rem 0.6rem;
-}
-
-.heroMediaWrap {
+.materias {
   display: grid;
-  gap: var(--space-2xs);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.materias li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--etiqueta);
+}
+.materias figure {
+  aspect-ratio: 3 / 4;
+}
+.materias li > a {
+  display: block;
+  padding: 1rem 0.75rem 1.75rem;
+}
+.materias strong {
+  display: block;
+  font-size: clamp(1.375rem, 1rem + 0.9vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s;
+}
+.materias li > a:hover strong {
+  text-decoration-color: currentColor;
 }
 
-.heroFigure {
-  margin: 0;
-  background: var(--surface);
+.campo {
+  --etiqueta: var(--cor);
+  display: grid;
+  background: var(--cor);
 }
-
-.heroFigure img {
+.apresenta {
+  align-self: end;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--margem) var(--margem);
+}
+.apresenta h3 {
+  font-size: var(--medio);
+}
+.apresenta p {
+  max-width: 24em;
+  margin-top: 1rem;
+  font-size: var(--lead);
+  line-height: 1.3;
+}
+.apresenta .autoria {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.apresenta :global(.link) {
+  margin-top: 0.5rem;
+}
+.cascata {
+  --cor: var(--cascata);
+  grid-template-columns: 62fr 38fr;
+}
+.lado {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.lado figure {
+  aspect-ratio: 5 / 4;
+}
+.tugendhat {
+  --cor: var(--tugendhat);
+}
+.tugendhat figure {
+  aspect-ratio: 2 / 1;
+  max-height: 96svh;
   width: 100%;
-  height: clamp(22rem, 62vh, 42rem);
-  object-fit: cover;
+}
+.tugendhat .apresenta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--margem);
+}
+.tugendhat .apresenta h3 {
+  grid-row: 1 / 4;
+  font-size: var(--titulo);
+}
+.tugendhat .apresenta .autoria {
+  margin-top: 0.4rem;
+}
+.tugendhat .apresenta > * {
+  grid-column: 2;
+}
+.tugendhat .apresenta > h3 {
+  grid-column: 1;
+}
+.vidro {
+  --cor: var(--vidro);
+  grid-template-columns: 38fr 62fr;
+}
+.vidro figure {
+  aspect-ratio: 4 / 3;
+}
+.farnsworth {
+  --cor: var(--farnsworth);
+  grid-template-columns: 1fr 1fr;
+}
+.farnsworth > figure:first-child {
+  grid-row: 1 / 3;
+}
+.farnsworth > figure:nth-child(2) {
+  aspect-ratio: 3 / 2;
 }
 
-.heroCaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-2xs) var(--space-m);
-  border-top: 1px solid var(--line);
-  padding: 0.6rem 0 0;
-  font-size: 0.875rem;
-  color: var(--ink-2);
+.escritorio {
+  --etiqueta: var(--gesso);
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  grid-template-rows: auto 1fr;
+  column-gap: var(--margem);
+  padding-left: var(--margem);
+}
+.escritorio h2 {
+  padding-top: var(--respiro);
+}
+.prosa {
+  align-self: end;
+  max-width: 32em;
+  padding-block: 3rem var(--margem);
+}
+.prosa p {
+  margin-bottom: 1rem;
+  font-size: var(--lead);
+  line-height: 1.35;
+}
+.detalhe {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: 44rem;
+}
+.convite {
+  --etiqueta: var(--stahl);
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  background: var(--stahl);
+}
+.convite > div {
+  align-self: end;
+  padding: clamp(3rem, 6vw, 5rem) var(--margem) var(--margem);
+}
+.convite p {
+  max-width: 26em;
+  margin-block: 1.25rem 1.75rem;
+  font-size: var(--lead);
+  line-height: 1.35;
 }
 
-
-
-
-
-
-
-@media (max-width: 640px) {
-  .heroFigure img {
-    height: 52vh;
+@media (max-width: 75rem) {
+  .materias {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .materias li {
+    flex: 0 0 min(68vw, 19rem);
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 62rem) {
+  .cascata,
+  .vidro {
+    grid-template-columns: 1fr;
+  }
+  .cascata > figure {
+    aspect-ratio: 3 / 2;
+  }
+  .lado {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .lado figure {
+    order: 2;
+    aspect-ratio: 4 / 5;
+  }
+  .vidro > figure {
+    order: -1;
+  }
+}
+@media (max-width: 48rem) {
+  .intro,
+  .convite,
+  .escritorio,
+  .farnsworth,
+  .lado,
+  .tugendhat .apresenta {
+    grid-template-columns: 1fr;
+  }
+  .tugendhat .apresenta > * {
+    grid-column: 1;
+  }
+  .tugendhat .apresenta h3 {
+    grid-row: auto;
+    font-size: var(--medio);
+  }
+  .tugendhat figure {
+    aspect-ratio: 5 / 4;
+  }
+  .farnsworth > figure:first-child {
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .lado figure {
+    order: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .apresenta {
+    padding-bottom: 3rem;
+  }
+  .escritorio {
+    padding-left: 0;
+  }
+  .escritorio h2,
+  .prosa {
+    padding-inline: var(--margem);
+  }
+  .prosa {
+    padding-block: 1.5rem 3rem;
+  }
+  .detalhe {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+  .convite figure {
+    aspect-ratio: 3 / 2;
   }
 }

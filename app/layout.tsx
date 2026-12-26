@@ -1,100 +1,50 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Familjen_Grotesk } from "next/font/google";
+import { Rodape } from "@/components/Rodape";
+import { Topo } from "@/components/Topo";
+import { site } from "@/lib/site";
 import "./globals.css";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { MotionGate } from "@/components/motion/motion";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
+const fonte = Familjen_Grotesk({ variable: "--fonte", subsets: ["latin"], display: "swap" });
 
-const plex = IBM_Plex_Mono({
-  variable: "--font-plex",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500"],
-});
+const titulo = "CORTE Arquitetura: casas por fora e por dentro";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://corte-arquitetura.vercel.app/"),
-  title: {
-    default: "CORTE — Arquitetura residencial autoral",
-    template: "%s · CORTE",
-  },
-  description:
-    "Uma experiência digital construída a partir de espaço, matéria e proporção para um escritório de arquitetura residencial autoral. Projeto demonstrativo da Zentrix Interactive.",
+  metadataBase: new URL(site.url),
+  title: { default: titulo, template: "%s | CORTE Arquitetura" },
+  description: site.descricao,
   publisher: "Zentrix Interactive",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "CORTE — Arquitetura residencial autoral",
-    description:
-      "Uma experiência digital construída a partir de espaço, matéria e proporção para um escritório de arquitetura residencial autoral. Projeto demonstrativo da Zentrix Interactive.",
-    url: "https://corte-arquitetura.vercel.app/",
-    siteName: "Zentrix Interactive",
-    locale: "pt_BR",
-    type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "CORTE — Arquitetura residencial autoral",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CORTE — Arquitetura residencial autoral",
-    description:
-      "Uma experiência digital construída a partir de espaço, matéria e proporção para um escritório de arquitetura residencial autoral. Projeto demonstrativo da Zentrix Interactive.",
-    images: ["/opengraph-image"],
-  },
+  alternates: { canonical: "/" },
+  openGraph: { title: titulo, description: site.descricao, url: "/", siteName: site.nome, locale: "pt_BR", type: "website" },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#ebe6db" };
+export const viewport: Viewport = { themeColor: "#8aadd5", viewportFit: "cover" };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${archivo.variable} ${plex.variable}`}
-    >
+    <html lang="pt-BR" className={fonte.variable} data-scroll-behavior="smooth">
       <body>
-        <MotionGate />
-        <a href="#conteudo" className="sr-only">
+        <a href="#conteudo" className="pular">
           Pular para o conteúdo
         </a>
-        <SiteHeader />
+        <Topo />
         <main id="conteudo" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter />
+        <Rodape />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "CORTE — Arquitetura residencial autoral",
-              url: "https://corte-arquitetura.vercel.app/",
+              name: site.nome,
+              url: site.url,
               inLanguage: "pt-BR",
-              description:
-                "Uma experiência digital construída a partir de espaço, matéria e proporção para um escritório de arquitetura residencial autoral. Projeto demonstrativo da Zentrix Interactive.",
-              publisher: {
-                "@type": "Organization",
-                name: "Zentrix Interactive",
-              },
+              description: site.descricao,
+              publisher: { "@type": "Organization", name: "Zentrix Interactive", url: site.zentrix },
             }),
           }}
         />

@@ -1,0 +1,141 @@
+.casa,
+.proxima {
+  --etiqueta: var(--cor);
+  background: var(--cor);
+}
+.nome {
+  font-size: clamp(3rem, 1.4rem + 6vw, 7rem);
+}
+.autoria {
+  max-width: 34em;
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.decisao {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem var(--margem);
+  padding: var(--respiro) var(--margem);
+}
+.decisao h2 {
+  max-width: 9em;
+  font-size: var(--titulo);
+}
+.prosa {
+  max-width: 34em;
+}
+.prosa p {
+  margin-bottom: 1.25rem;
+  font-size: var(--lead);
+  line-height: 1.38;
+}
+.prosa .aviso {
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.cheia {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: 100svh;
+}
+.nota h2 {
+  max-width: 9em;
+  margin-bottom: 1.25rem;
+  font-size: var(--medio);
+}
+.nota p {
+  max-width: 27em;
+  font-size: var(--lead);
+  line-height: 1.38;
+}
+.par {
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+}
+.par figure {
+  aspect-ratio: 4 / 3;
+}
+.par[data-alta] figure {
+  aspect-ratio: 1;
+}
+.par .nota {
+  align-self: end;
+  padding: var(--respiro) var(--margem) var(--margem);
+}
+.fecho {
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+}
+.fecho > figure {
+  min-height: 42vw;
+}
+.fechoTexto {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fechoTexto figure {
+  aspect-ratio: 3 / 2;
+}
+.fechoTexto .nota {
+  padding: clamp(3rem, 7vw, 6rem) var(--margem);
+}
+.fechoTexto .nota:only-child {
+  margin-top: auto;
+  padding-bottom: var(--margem);
+}
+.proxima {
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+}
+.proxima figure {
+  aspect-ratio: 16 / 9;
+}
+.proximaTexto {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--margem);
+  font-size: var(--lead);
+}
+.proxima strong {
+  font-size: var(--titulo);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-decoration: underline transparent 4px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.2s;
+}
+.proximaTexto:hover strong {
+  text-decoration-color: currentColor;
+}
+.proximaTexto:focus-visible {
+  outline-offset: -6px;
+  box-shadow: none;
+}
+@media (max-width: 48rem) {
+  .decisao,
+  .par,
+  .fecho,
+  .proxima {
+    grid-template-columns: 1fr;
+  }
+  .cheia {
+    aspect-ratio: 4 / 3;
+  }
+  .par .nota,
+  .fechoTexto .nota,
+  .fechoTexto .nota:only-child {
+    padding-block: 3rem;
+  }
+  .fecho > figure {
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+  .proximaTexto {
+    padding-block: 3rem 1.5rem;
+  }
+}

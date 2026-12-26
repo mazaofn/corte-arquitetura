@@ -1,0 +1,42 @@
+.rodape {
+  background: var(--rosa);
+  color: var(--tinta);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--margem) var(--margem);
+}
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem 3rem;
+  font-size: 1.125rem;
+}
+.texto {
+  max-width: 30em;
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+  line-height: 1.35;
+}
+.rodape a {
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+}
+.texto a,
+.rodape a:hover {
+  text-decoration-color: currentColor;
+}
+.colunas li a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+.marca {
+  display: block;
+  width: 100%;
+  margin-top: clamp(4rem, 12vw, 11rem);
+}
+@media (max-width: 48rem) {
+  .colunas {
+    grid-template-columns: 1fr 1fr;
+  }
+  .texto {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,92 +1,40 @@
 # CORTE Arquitetura
 
-Website institucional fictício desenvolvido pela **Zentrix Interactive** como projeto demonstrativo de identidade, direção de arte, UX/UI e desenvolvimento web para o segmento de arquitetura.
+Site de um escritório de arquitetura **fictício**, criado pela [Zentrix Interactive](https://zentrixinteractive.com) como projeto conceitual de direção de arte, UX/UI e desenvolvimento web.
 
-## Sobre o projeto
+A CORTE não tem equipe, clientes nem obras. As casas mostradas no site são **reais, de outros arquitetos**, e aparecem como referência editorial, com autoria, lugar, ano e crédito do fotógrafo.
 
-O CORTE foi concebido como um escritório de arquitetura residencial autoral, com uma experiência digital construída a partir de conceitos como:
+## Conceito
 
-* Espaço
-* Matéria
-* Proporção
-* Luz
-* Permanência
+Para entender uma casa, é preciso abri-la. Cada casa é apresentada por fora e por dentro ao mesmo tempo, com uma parede rosa que o visitante move entre as duas fotografias. O rosa vem do carmim usado em desenhos do século XVIII para marcar a alvenaria cortada.
 
-A direção visual combina composição editorial, fotografia arquitetônica, tipografia de grande escala, estruturas geométricas e elementos inspirados em desenhos técnicos.
+## Páginas
 
-A proposta é fazer com que a navegação tenha uma sensação mais espacial, aproximando a experiência digital da linguagem da arquitetura.
+| Rota | Conteúdo |
+|---|---|
+| `/` | Abertura, cinco casas de referência, conceito e convite |
+| `/casas/[slug]` | Leitura de cada casa: `stahl`, `cascata`, `tugendhat`, `vidro`, `farnsworth` |
+| `/escritorio` | Método, serviços e processo |
+| `/contato` | Três escolhas com fotografia, que viram uma mensagem para copiar. Nada é enviado |
+| `/creditos` | Autoria, origem e licença de cada foto |
 
 ## Direção visual
 
-A identidade utiliza uma base neutra e material, com contraste entre tons de papel, tinta e clay.
+- **Fotografia** como protagonista, encostada em campos de cor inteiros, sem vãos nem cartões.
+- **Cores:** rosa `#f4768d`, tinta `#10201c`, gesso `#dde3e0` e um campo por casa: azul, ocre, vermelho, verde e folha.
+- **Tipografia:** Familjen Grotesk.
 
-### Paleta
+## Imagens
 
-* **Paper** — `#EBE6DB`
-* **Ink** — `#1D1B18`
-* **Clay** — `#A34E28`
-* **Line** — `#C8C0AE`
+Origem, autor e licença estão em [`CREDITOS_IMAGENS.md`](CREDITOS_IMAGENS.md) e em `lib/fotos.ts`. Não inclua foto sem registrar os dois.
 
-### Tipografia
+## Desenvolvimento
 
-* **Archivo** — títulos, navegação, textos e nomes de projetos
-* **IBM Plex Mono** — números, categorias e metadados técnicos
-
-## Estrutura
-
-O site é composto por:
-
-```text
-HERO
-OBRAS
-PROCESSO
-MANIFESTO
-FAQ
-CONTATO
-FOOTER
+```bash
+npm install
+npm run dev
+npm run build
+npm run lint
 ```
 
-Entre as obras apresentadas estão:
-
-* **Casa Pátio**
-* **Casa Travessia**
-* **Casa Vão**
-
-## Tecnologias
-
-* Next.js
-* React
-* TypeScript
-* CSS
-* HTML semântico
-
-## Objetivo do projeto
-
-O CORTE faz parte do portfólio da Zentrix Interactive e demonstra a capacidade de criar experiências digitais com identidades visuais distintas e específicas para cada segmento.
-
-O projeto contempla:
-
-* Direção de arte
-* UX/UI Design
-* Web Design
-* Desenvolvimento frontend
-* Design responsivo
-* Motion design
-* Acessibilidade
-* Performance
-
-## Projeto demonstrativo
-
-O **CORTE é uma marca fictícia** criada exclusivamente para fins de demonstração.
-
-O escritório, os projetos arquitetônicos, profissionais, informações comerciais e demais elementos apresentados no site não representam uma empresa real.
-
-> Projeto demonstrativo fictício desenvolvido pela Zentrix Interactive.
-
----
-
-**Zentrix Interactive**
-
-Design · Development · Digital Experiences
-
-© 2026 Zentrix Interactive
+Next.js, React, TypeScript e CSS Modules.

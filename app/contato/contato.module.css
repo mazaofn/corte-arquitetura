@@ -1,0 +1,39 @@
+.cabeca {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  align-items: end;
+  gap: 1.5rem var(--margem);
+  padding: clamp(3rem, 7vw, 6rem) var(--margem) clamp(2rem, 4vw, 3rem);
+  background: var(--cor);
+}
+.cabeca h1 {
+  max-width: 8em;
+  font-size: clamp(3rem, 1.5rem + 6vw, 7rem);
+}
+.cabeca p {
+  max-width: 24em;
+  font-size: var(--lead);
+  line-height: 1.35;
+}
+.real {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  gap: 1.5rem var(--margem);
+  padding: var(--respiro) var(--margem);
+}
+.real h2 {
+  max-width: 9em;
+  font-size: var(--medio);
+}
+.real p {
+  max-width: 28em;
+  margin-bottom: 0.5rem;
+  font-size: var(--lead);
+  line-height: 1.35;
+}
+@media (max-width: 48rem) {
+  .cabeca,
+  .real {
+    grid-template-columns: 1fr;
+  }
+}
